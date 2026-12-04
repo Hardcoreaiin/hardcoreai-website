@@ -1,11 +1,16 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import { Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import { Providers } from './providers'
+
+const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
+const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', variable: '--font-serif', display: 'swap' })
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' })
 
 const BASE_URL = 'https://hardcoreai.in'
 
 export const viewport: Viewport = {
-  themeColor: '#7C3AED',
+  themeColor: '#0A0A0C',
   colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
@@ -14,11 +19,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: 'HardcoreAI — The Infrastructure Layer for Embedded Engineering',
+    default: 'HardcoreAI — From Hardware Innovation to Validation',
     template: '%s | HardcoreAI',
   },
   description:
-    'HardcoreAI converts complex hardware specifications into verified engineering execution—helping teams prototype faster, reduce bring-up delays, and launch embedded products sooner.',
+    'HardcoreAI tests your boards and writes the firmware for them, so hardware R&D teams, embedded engineers and students go from first prototype to proven design faster. Join the waitlist.',
   keywords: [
     'embedded engineering',
     'firmware development',
@@ -71,24 +76,24 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: BASE_URL,
     siteName: 'HardcoreAI',
-    title: 'HardcoreAI — The Infrastructure Layer for Embedded Engineering',
+    title: 'HardcoreAI — From Hardware Innovation to Validation',
     description:
-      'HardcoreAI converts complex hardware specifications into verified engineering execution—helping teams prototype faster, reduce bring-up delays, and launch embedded products sooner.',
+      'HardcoreAI tests your boards and writes the firmware for them, so hardware R&D teams, embedded engineers and students go from first prototype to proven design faster. Join the waitlist.',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'HardcoreAI — The Infrastructure Layer for Embedded Engineering',
+        alt: 'HardcoreAI — From Hardware Innovation to Validation',
       },
     ],
   },
   // ─── Twitter / X Card ──────────────────────────────────────
   twitter: {
     card: 'summary_large_image',
-    title: 'HardcoreAI — The Infrastructure Layer for Embedded Engineering',
+    title: 'HardcoreAI — From Hardware Innovation to Validation',
     description:
-      'HardcoreAI converts complex hardware specifications into verified engineering execution—helping teams prototype faster and launch embedded products sooner.',
+      'HardcoreAI tests your boards and writes the firmware for them. Join the waitlist.',
     images: ['/og-image.png'],
     creator: '@hardcoreai',
     site: '@hardcoreai',
@@ -103,14 +108,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-          rel="stylesheet"
-        />
         {/* Google-compliant Favicon & Webmaster Icon references */}
         <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -124,7 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="msapplication-TileColor" content="#7C3AED" />
         <meta name="theme-color" content="#7C3AED" />
       </head>
-      <body style={{ margin: 0, padding: 0, background: '#020204' }}>
+      <body style={{ margin: 0, padding: 0, background: '#0A0A0C' }}>
         <Providers>
           {children}
         </Providers>
