@@ -60,9 +60,9 @@ function BoardArt() {
 }
 
 const TAGS = [
-  { x: 56, y: 28, kind: 'conflict', k: 'CONFLICT', t: 'PB6 · I²C1 SCL vs USART1 TX' },
-  { x: 33, y: 80, kind: 'warn', k: 'UNVERIFIED', t: 'HSE clock · 8 MHz source' },
-  { x: 72, y: 62, kind: 'ok', k: 'PASS', t: 'SPI1 → IMU timing' },
+  { x: 56, y: 28, kind: 'conflict', k: 'CLASH', t: 'Two features fight over one pin' },
+  { x: 33, y: 80, kind: 'warn', k: 'NOT CHECKED', t: 'The chip’s timing source' },
+  { x: 72, y: 62, kind: 'ok', k: 'ALL GOOD', t: 'Motion sensor talks to the chip' },
 ]
 
 export function XrayBoard() {
@@ -118,7 +118,7 @@ export function XrayBoard() {
       {/* always-visible flagged component */}
       <div className="xb-flag" aria-hidden="true">
         <div className="xb-flag-box" />
-        <div className="xb-tag xb-tag--static"><b>OPEN</b><span>Pin conflict · PB6</span></div>
+        <div className="xb-tag xb-tag--static"><b>PROBLEM</b><span>One pin, two jobs</span></div>
       </div>
     </div>
   )
