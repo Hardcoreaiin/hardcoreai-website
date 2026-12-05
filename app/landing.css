@@ -209,3 +209,9 @@
 @media (prefers-reduced-motion: reduce) {
   .bs-layer, .lp-track i { animation: none; }
 }
+
+/* tally embed */
+.lp-tally { max-width: 40rem; margin: 2.5rem auto 0; text-align: left; }
+.lp-tally iframe { border: 0; display: block; min-height: 480px; background: transparent; }
+.lp .lp-tally-fallback { margin-top: 1rem; text-align: center; font-size: 0.8rem; color: var(--mute); }
+.lp .lp-tally-fallback a { color: var(--ink); text-decoration: underline; }

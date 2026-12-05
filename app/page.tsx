@@ -2,7 +2,7 @@ import './landing.css'
 import { Logo } from '@/components/landing/Logo'
 import { BoardStack } from '@/components/landing/BoardStack'
 import { XrayBoard } from '@/components/landing/XrayBoard'
-import { WaitlistForm } from '@/components/landing/WaitlistForm'
+import { TallyEmbed } from '@/components/landing/TallyEmbed'
 
 const LINKEDIN = 'https://www.linkedin.com/company/hardcoreai/'
 
@@ -132,7 +132,7 @@ export default function LandingPage() {
         <p className="lp-lead">
           We&apos;re opening early access to engineers, labs and students building real hardware. Tell us what you&apos;re working on and we&apos;ll let you in as seats open.
         </p>
-        <WaitlistForm />
+        <TallyEmbed />
       </section>
 
       <footer className="lp-footer">
