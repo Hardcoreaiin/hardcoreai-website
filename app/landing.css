@@ -217,7 +217,7 @@
 .lp .lp-scene { padding: 0; height: 460vh; }
 .hs-stage {
   position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
-  --h: 1; --lid: 0; --lido: 1; --shello: 1; --bo: 0; --e: 0; --f: 0; --c1: 0; --c2: 0; --c3: 0; --c4: 0; --bar: 0;
+  --h: 1; --po: 1; --bo: 0; --m: 0; --f: 0; --c1: 0; --c2: 0; --c3: 0; --c4: 0; --bar: 0;
 }
 .hs-intro, .hs-caps { position: absolute; left: 0; right: 0; top: 0; padding: 0 1.25rem; z-index: 5; }
 .hs-intro { top: 12vh; opacity: var(--h); transform: translateY(calc((1 - var(--h)) * -24px)); pointer-events: none; }
@@ -233,16 +233,9 @@
 .hs-cap .lp-mono { color: var(--green); }
 .hs-cap--last .lp-btn { margin-top: 1.4rem; }
 .hs-svg { position: absolute; left: 50%; transform: translateX(-50%); top: 38vh; height: 60vh; width: min(100%, 900px); overflow: visible; }
-.hs-guides { opacity: var(--e); }
+.hs-guides { opacity: var(--m); }
 .hs-guides line { stroke: rgba(236,236,228,.18); stroke-dasharray: 3 6; vector-effect: non-scaling-stroke; }
 
-.hs-board { opacity: var(--bo); }
-.hs-b1 { transform: translateY(calc((1 - var(--e)) * 144px)); }
-.hs-b2 { transform: translateY(calc((1 - var(--e)) * 50px)); }
-.hs-b3 { transform: translateY(calc((1 - var(--e)) * -46px)); }
-.hs-b4 { transform: translateY(calc((1 - var(--e)) * -142px)); }
-.hs-base { opacity: var(--shello); }
-.hs-lid { opacity: var(--lido); transform: translateY(calc(var(--lid) * -190px)); }
 .hs-mcu { transform-box: fill-box; transform-origin: center; }
 
 .hs-notes { opacity: var(--f); }
@@ -310,3 +303,18 @@
 .hs-led-dot { fill: var(--green); }
 .hs-pnotes { opacity: var(--c1); }
 .hs-pnotes line { stroke: rgba(236,236,228,.35); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+/* products row -> boards */
+.hs-board { opacity: var(--bo); transform: translate(calc((1 - var(--m)) * var(--dx)), calc((1 - var(--m)) * var(--dy))) scale(calc(.34 + .66 * var(--m))); }
+.hs-products { opacity: var(--po); }
+.hs-ground { fill: rgba(236,236,228,.05); }
+.hs-body { fill: #121514; stroke: rgba(236,236,228,.75); stroke-width: 1.2; stroke-linejoin: round; }
+.hs-glass { fill: #0a1210; stroke: rgba(236,236,228,.5); stroke-width: 1; }
+.hs-screen { fill: #05100a; stroke: rgba(236,236,228,.55); stroke-width: 1; }
+.hs-pulse { fill: none; stroke: var(--green); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hs-arm { stroke: rgba(236,236,228,.75); stroke-width: 3; stroke-linecap: round; fill: none; }
+.hs-motor { fill: #1a1d1c; stroke: rgba(236,236,228,.6); stroke-width: 1; }
+.hs-rotor { fill: rgba(236,236,228,.06); stroke: rgba(236,236,228,.4); stroke-width: 1; }
+.hs-line-fill { fill: rgba(236,236,228,.45); }
+.hs-plabel { fill: var(--mute); font-family: var(--mono); font-size: 11px; letter-spacing: .16em; }
+@media (max-width: 860px) { .hs-plabel { font-size: 13px; } }
