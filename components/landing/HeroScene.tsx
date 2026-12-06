@@ -18,37 +18,76 @@ const seg = (p: number, a: number, b: number) => ease((p - a) / (b - a))
 /** fades in over [a,b], holds, fades out over [c,d] */
 const win = (p: number, a: number, b: number, c: number, d: number) => seg(p, a, b) * (1 - seg(p, c, d))
 
-function Chip({ x, y, w, h, accent = false }: { x: number; y: number; w: number; h: number; accent?: boolean }) {
-  const n = Math.max(3, Math.floor(w / 9))
+function Chip({ x, y, w, h, mark, mcu = false }: { x: number; y: number; w: number; h: number; mark?: string; mcu?: boolean }) {
+  const n = Math.max(3, Math.floor(w / 8))
   const pins: JSX.Element[] = []
   for (let i = 0; i < n; i++) {
     const px = x + 5 + i * ((w - 10) / (n - 1))
     pins.push(<line key={`t${i}`} x1={px} y1={y - 4} x2={px} y2={y} />)
     pins.push(<line key={`b${i}`} x1={px} y1={y + h} x2={px} y2={y + h + 4} />)
+    const py = y + 5 + i * ((h - 10) / (n - 1))
+    pins.push(<line key={`l${i}`} x1={x - 4} y1={py} x2={x} y2={py} />)
+    pins.push(<line key={`r${i}`} x1={x + w} y1={py} x2={x + w + 4} y2={py} />)
   }
   return (
-    <g className={accent ? 'hs-mcu' : undefined}>
-      <rect x={x} y={y} width={w} height={h} rx="2" className={accent ? 'bs-accent-fill' : 'bs-chip'} />
-      <circle cx={x + 6} cy={y + 6} r="1.6" className="bs-dot" />
+    <g className={mcu ? 'hs-mcu' : 'hs-ic'}>
+      <rect x={x} y={y} width={w} height={h} rx="2.5" className="hs-chip" />
+      <circle cx={x + 7} cy={y + 7} r="1.8" className="hs-chip-dot" />
+      {mark && (
+        <text x={x + w / 2} y={y + h / 2 + 3} textAnchor="middle" className="hs-chip-text">{mark}</text>
+      )}
       {pins}
     </g>
   )
 }
 
-function Slab({ size, edges, children }: { size: number; edges: number[]; children?: React.ReactNode }) {
-  const h = size / 2
+/** Capacitor / resistor style small parts. */
+function Part({ x, y, w = 10, h = 5 }: { x: number; y: number; w?: number; h?: number }) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx="1" className="hs-part" />
+      <rect x={x} y={y} width="2.5" height={h} className="hs-pad" />
+      <rect x={x + w - 2.5} y={y} width="2.5" height={h} className="hs-pad" />
+    </g>
+  )
+}
+
+function Via({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <circle cx={x} cy={y} r="3.2" className="hs-pad" />
+      <circle cx={x} cy={y} r="1.2" className="hs-hole" />
+    </g>
+  )
+}
+
+function Corners() {
   return (
     <>
+      {[[14, 14], [SIZE - 14, 14], [14, SIZE - 14], [SIZE - 14, SIZE - 14]].map(([cx, cy]) => (
+        <g key={`${cx}-${cy}`}>
+          <circle cx={cx} cy={cy} r="6.5" className="hs-pad" />
+          <circle cx={cx} cy={cy} r="3.4" className="hs-hole" />
+        </g>
+      ))}
+    </>
+  )
+}
+
+function Slab({ size, tone, edges, children }: { size: number; tone: 'pcb' | 'case'; edges: number[]; children?: React.ReactNode }) {
+  const h = size / 2
+  return (
+    <g className={`hs-tone-${tone}`}>
       {edges.map((d) => (
         <g key={d} transform={`translate(0 ${d}) scale(1 .5) rotate(45)`}>
-          <rect x={-h} y={-h} width={size} height={size} rx="12" className="bs-edge" />
+          <rect x={-h} y={-h} width={size} height={size} rx="12" className="hs-edge" />
         </g>
       ))}
       <g transform="scale(1 .5) rotate(45)">
-        <rect x={-h} y={-h} width={size} height={size} rx="12" className="bs-board" />
+        <rect x={-h} y={-h} width={size} height={size} rx="12" className="hs-face" />
         {children}
       </g>
-    </>
+    </g>
   )
 }
 
@@ -56,8 +95,12 @@ function Board({ cls, y, children }: { cls: string; y: number; children: React.R
   return (
     <g className={`hs-board ${cls}`}>
       <g transform={`translate(380 ${y})`}>
-        <Slab size={SIZE} edges={[8, 6, 4, 2]}>
-          <g transform={`translate(${-H} ${-H})`}>{children}</g>
+        <Slab size={SIZE} tone="pcb" edges={[8, 6, 4, 2]}>
+          <g transform={`translate(${-H} ${-H})`}>
+            <rect x="9" y="9" width={SIZE - 18} height={SIZE - 18} rx="8" className="hs-silk-line" />
+            <Corners />
+            {children}
+          </g>
         </Slab>
       </g>
     </g>
@@ -92,7 +135,7 @@ export function HeroScene() {
       set('--e', seg(p, 0.4, 0.68))
       set('--f', seg(p, 0.7, 0.8))
       set('--c1', win(p, 0.12, 0.18, 0.3, 0.36))
-      set('--c2', win(p, 0.44, 0.5, 0.6, 0.66))
+      set('--c2', win(p, 0.4, 0.46, 0.6, 0.66))
       set('--c3', win(p, 0.7, 0.76, 0.86, 0.9))
       set('--c4', seg(p, 0.9, 0.95))
       set('--bar', p)
@@ -123,8 +166,6 @@ export function HeroScene() {
   return (
     <section className="lp-scene" id="top" ref={scene}>
       <div className="hs-stage" ref={stage}>
-        <div className="lp-hero-glow" />
-
         {/* opening headline */}
         <div className="hs-intro">
           <h1 className="lp-display">
@@ -144,12 +185,12 @@ export function HeroScene() {
           <div className="hs-cap" style={{ opacity: 'var(--c1)' }}>
             <p className="lp-mono">STEP 1</p>
             <h2>This is a product.</h2>
-            <p>A drone, a wearable, a smart sensor. From the outside it looks simple.</p>
+            <p>An autonomous robot that sees, thinks and drives. From the outside it looks simple.</p>
           </div>
           <div className="hs-cap" style={{ opacity: 'var(--c2)' }}>
             <p className="lp-mono">STEP 2</p>
-            <h2>Open it up. It&apos;s a stack of circuit boards.</h2>
-            <p>Dozens of tiny parts that all have to work together.</p>
+            <h2>Open it up. The brains are circuit boards.</h2>
+            <p>Dozens of tiny parts that all have to work together, in a robot, a car, a drone or a medical device.</p>
           </div>
           <div className="hs-cap" style={{ opacity: 'var(--c3)' }}>
             <p className="lp-mono">STEP 3</p>
@@ -164,8 +205,23 @@ export function HeroScene() {
           </div>
         </div>
 
-        <svg className="hs-svg" viewBox="0 0 760 560" role="img" aria-label="A product opening up into circuit boards and a chip">
-          <g className="bs-guides hs-guides">
+        <svg className="hs-svg" viewBox="0 0 760 560" role="img" aria-label="A product opening up into green circuit boards and a chip">
+          <defs>
+            <linearGradient id="hs-pcb" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#14583b" />
+              <stop offset="1" stopColor="#0a3a27" />
+            </linearGradient>
+            <linearGradient id="hs-case" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#2a2d2c" />
+              <stop offset="1" stopColor="#121413" />
+            </linearGradient>
+            <linearGradient id="hs-chipg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#222524" />
+              <stop offset="1" stopColor="#090a0a" />
+            </linearGradient>
+          </defs>
+
+          <g className="hs-guides">
             <line x1="380" y1="30" x2="380" y2="545" />
             <line x1="238" y1="100" x2="238" y2="480" />
             <line x1="522" y1="100" x2="522" y2="480" />
@@ -173,76 +229,118 @@ export function HeroScene() {
 
           {/* boards, bottom to top so the top board draws last */}
           <Board cls="hs-b4" y={420}>
-            <g className="bs-trace">
+            <g className="hs-trace">
               {[40, 80, 120, 160, 200, 240].map((p) => (
-                <path key={p} d={`M${p} 20 V${90 + (p % 3) * 12} H${280 - p}`} />
+                <path key={p} d={`M${p} 30 V${96 + (p % 3) * 12} H${280 - p}`} />
               ))}
             </g>
-            {[40, 80, 120, 160, 200, 240].map((p) => <circle key={p} cx={p} cy="20" r="5" className="bs-pad" />)}
-            <Chip x={110} y={170} w={60} h={46} />
-            <rect x="30" y="230" width="60" height="26" rx="3" className="bs-chip" />
+            {[40, 80, 120, 160, 200, 240].map((p) => <circle key={p} cx={p} cy="30" r="5" className="hs-pad" />)}
+            <Chip x={110} y={165} w={60} h={46} mark="ADC" />
+            <Part x={40} y={232} w={14} h={7} />
+            <Part x={60} y={232} w={14} h={7} />
+            <Part x={200} y={236} w={14} h={7} />
+            <text x="206" y="262" className="hs-silk">TEST RIG</text>
           </Board>
 
           <Board cls="hs-b3" y={310}>
-            <g className="bs-trace">
+            <g className="hs-trace">
               <path d="M60 60 H130 L160 90 H220" />
               <path d="M60 90 H110 L140 120 H220" />
               <path d="M60 120 H90 L120 150 V230" />
               <path d="M220 160 H250 L270 180 V250" />
+              <path d="M150 190 V230 H200" />
             </g>
-            <Chip x={100} y={100} w={80} h={80} />
-            <Chip x={200} y={200} w={44} h={30} />
-            <rect x="30" y="220" width="38" height="38" rx="3" className="bs-chip" />
+            <Chip x={100} y={100} w={80} h={70} mark="BUS" />
+            <Chip x={200} y={200} w={44} h={30} mark="PWR" />
             {[0, 1, 2, 3, 4, 5].map((i) => (
-              <rect key={i} x={230 + (i % 3) * 14} y={40 + Math.floor(i / 3) * 14} width="8" height="8" className="bs-pad" />
+              <rect key={i} x={230 + (i % 3) * 14} y={40 + Math.floor(i / 3) * 14} width="8" height="8" className="hs-pad" />
             ))}
+            <Part x={34} y={220} w={14} h={7} />
+            <Part x={34} y={234} w={14} h={7} />
+            <Via x={150} y={190} /><Via x={120} y={150} /><Via x={270} y={180} />
+            <text x="40" y="262" className="hs-silk">MAIN BOARD</text>
           </Board>
 
           <Board cls="hs-b2" y={200}>
-            <g className="bs-trace">
+            <g className="hs-trace">
               <path d="M40 140 H110 L140 110 H240" />
               <path d="M40 170 H120 L150 200 H240" />
+              <path d="M96 86 V120" />
             </g>
-            <Chip x={60} y={50} w={50} h={36} />
-            <Chip x={170} y={50} w={50} h={50} />
-            <rect x="150" y="190" width="70" height="50" rx="3" className="bs-chip" />
-            {[0, 1, 2, 3].map((i) => <circle key={i} cx={40 + i * 18} cy="230" r="6" className="bs-pad" />)}
+            <Chip x={60} y={50} w={50} h={36} mark="IMU" />
+            <Chip x={170} y={50} w={50} h={50} mark="SENS" />
+            <rect x="150" y="190" width="70" height="50" rx="3" className="hs-part" />
+            <rect x="155" y="195" width="60" height="40" rx="2" className="hs-silk-line" />
+            {[0, 1, 2, 3].map((i) => <circle key={i} cx={40 + i * 18} cy="230" r="6" className="hs-pad" />)}
+            <Via x={240} y={110} /><Via x={240} y={200} />
+            <text x="40" y="262" className="hs-silk">SENSORS</text>
           </Board>
 
           <Board cls="hs-b1" y={92}>
-            <g className="bs-trace">
-              <path d="M60 60 H100 M60 80 H100 M180 60 H220 M180 80 H220" />
+            <g className="hs-trace">
+              <path d="M60 60 H100 M60 80 H100 M180 60 H220 M180 80 H220 M60 100 H100 M180 100 H220" />
             </g>
-            <Chip x={100} y={90} w={90} h={90} accent />
-            <rect x="40" y="200" width="46" height="26" rx="13" className="bs-chip" />
-            {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <rect key={i} x={30 + i * 28} y="252" width="8" height="8" className="bs-pad" />)}
+            <Chip x={100} y={90} w={90} h={90} mark="HC-32" mcu />
+            <rect x="40" y="200" width="46" height="26" rx="13" className="hs-part" />
+            <Part x={206} y={200} w={14} h={7} />
+            <Part x={206} y={214} w={14} h={7} />
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <rect key={i} x={30 + i * 28} y="244" width="8" height="8" className="hs-pad" />)}
+            <text x="120" y="228" className="hs-silk">MCU MODULE</text>
           </Board>
 
           {/* the product shell: base + lid */}
           <g className="hs-shell hs-base">
             <g transform="translate(380 292)">
-              <Slab size={SLAB} edges={[16, 13, 10, 7, 4]} />
+              <Slab size={SLAB} tone="case" edges={[16, 13, 10, 7, 4]} />
+              {[[-112, 58, -24], [-44, 104, -24], [44, 104, 24], [112, 58, 24]].map(([x, y, r]) => (
+                <g key={`${x}-${y}`} transform={`translate(${x} ${y}) rotate(${r})`}>
+                  <ellipse cx="0" cy="0" rx="17" ry="25" className="hs-wheel" />
+                  <ellipse cx="0" cy="0" rx="9" ry="14" className="hs-hub" />
+                  <ellipse cx="0" cy="0" rx="3" ry="4.5" className="hs-wheel" />
+                </g>
+              ))}
             </g>
           </g>
           <g className="hs-shell hs-lid">
             <g transform="translate(380 268)">
-              <Slab size={SLAB} edges={[6, 4, 2]}>
-                <rect x={-SH + 22} y={-SH + 22} width={SLAB - 44} height={SLAB - 44} rx="8" className="bs-pad" />
-                <circle cx="46" cy="-46" r="30" className="bs-pad" />
-                <circle cx="46" cy="-46" r="16" className="bs-chip" />
-                <circle cx="46" cy="-46" r="5" className="bs-dot" />
-                <rect x={-SH + 44} y={SH - 58} width="14" height="14" className="bs-accent-fill" />
-                {[0, 1, 2, 3].map((i) => <line key={i} x1={-SH + 80 + i * 14} y1={SH - 58} x2={-SH + 80 + i * 14} y2={SH - 44} />)}
+              <Slab size={SLAB} tone="case" edges={[6, 4, 2]}>
+                <rect x={-SH + 20} y={-SH + 20} width={SLAB - 40} height={SLAB - 40} rx="9" className="hs-line" />
+                <rect x={-SH + 28} y={-SH + 28} width={SLAB - 56} height={SLAB - 56} rx="6" className="hs-line hs-line--dim" />
+                <circle cx="44" cy="-44" r="32" className="hs-line" />
+                <circle cx="44" cy="-44" r="20" className="hs-lens" />
+                <circle cx="44" cy="-44" r="8" className="hs-lens-core" />
+                <rect x={-SH + 46} y={SH - 60} width="12" height="12" className="hs-led" />
+                {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={-SH + 78 + i * 13} y1={SH - 62} x2={-SH + 78 + i * 13} y2={SH - 46} className="hs-line" />)}
               </Slab>
+              <g className="hs-lidar">
+                <ellipse cx="0" cy="-2" rx="40" ry="20" className="hs-lidar-base" />
+                <path d="M-36 -26 V-4 A36 18 0 0 0 36 -4 V-26 Z" className="hs-lidar-body" />
+                <ellipse cx="0" cy="-26" rx="36" ry="18" className="hs-lidar-top" />
+                <ellipse cx="0" cy="-26" rx="21" ry="10.5" className="hs-lidar-ring" />
+                <circle cx="0" cy="-26" r="2.6" className="hs-led-dot" />
+              </g>
             </g>
           </g>
 
+          {/* labels for the product (step 1) */}
+          <g className="hs-pnotes">
+            <line x1="338" y1="262" x2="262" y2="190" /><circle cx="338" cy="262" r="3" className="hs-note-dot" />
+            <text x="254" y="190" textAnchor="end" className="hs-note-t">LIDAR EYE</text>
+            <text x="254" y="205" textAnchor="end" className="hs-note-s">sees the world</text>
+            <line x1="446" y1="262" x2="520" y2="206" /><circle cx="446" cy="262" r="3" className="hs-note-dot" />
+            <text x="528" y="206" className="hs-note-t">CAMERA</text>
+            <text x="528" y="221" className="hs-note-s">reads the road</text>
+            <line x1="285" y1="372" x2="228" y2="418" /><circle cx="285" cy="372" r="3" className="hs-note-dot" />
+            <text x="220" y="418" textAnchor="end" className="hs-note-t">DRIVE WHEELS</text>
+            <text x="220" y="433" textAnchor="end" className="hs-note-s">move it around</text>
+          </g>
+
           {/* plain-language labels */}
-          <g className="bs-notes hs-notes">
+          <g className="hs-notes">
             {NOTES.map((n) => (
               <g key={n.t}>
                 <line x1="545" y1={n.y + 4} x2="596" y2={n.y + 4} />
-                <circle cx="545" cy={n.y + 4} r="3" className="bs-note-dot" />
+                <circle cx="545" cy={n.y + 4} r="3" className="hs-note-dot" />
                 <text x="604" y={n.y + 2} className="hs-note-t">{n.t}</text>
                 <text x="604" y={n.y + 17} className="hs-note-s">{n.s}</text>
               </g>

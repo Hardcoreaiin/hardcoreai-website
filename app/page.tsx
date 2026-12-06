@@ -110,7 +110,6 @@ export default function LandingPage() {
 
       {/* WAITLIST */}
       <section className="lp-waitlist" id="waitlist">
-        <div className="lp-hero-glow lp-hero-glow--low" />
         <h2 className="lp-display">Be first on the <em>bench.</em></h2>
         <p className="lp-lead">
           We&apos;re opening early access to engineers, students and hardware teams. Tell us what you&apos;re building and we&apos;ll let you in as seats open.
