@@ -34,7 +34,7 @@ const AUDIENCE = [
     body: 'Learn on real hardware without losing a week to one small mistake. Build the thing you actually imagined.',
   },
   {
-    title: 'Hardware teams & investors',
+    title: 'Hardware teams',
     body: 'Hardware is slow and costly to get wrong. We shorten the road from first prototype to a proven, shippable product.',
   },
 ]
