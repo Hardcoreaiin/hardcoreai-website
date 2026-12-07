@@ -113,71 +113,23 @@ function Board({ cls, y, from, children }: { cls: string; y: number; from: numbe
 }
 
 
+const PRODUCTS = [
+  { src: '/products/drone.png', label: 'DRONE' },
+  { src: '/products/robot.png', label: 'ROBOT' },
+  { src: '/products/car.png', label: 'ELECTRIC CAR' },
+  { src: '/products/medical.png', label: 'MEDICAL DEVICE' },
+]
+
 function Products() {
+  const S = 176
   return (
     <g className="hs-products">
-      {/* DRONE */}
-      <g transform={`translate(${PX[0]} ${PROD_Y - 10})`} className="hs-prod">
-        <ellipse cx="0" cy="62" rx="52" ry="7" className="hs-ground" />
-        {[[-66, -26], [66, -26], [-52, 20], [52, 20]].map(([x, y]) => (
-          <g key={`${x}${y}`}>
-            <line x1="0" y1="-2" x2={x} y2={y} className="hs-arm" />
-            <rect x={x - 5} y={y - 4} width="10" height="8" rx="2" className="hs-motor" />
-            <ellipse cx={x} cy={y - 7} rx="30" ry="7" className="hs-rotor" />
-          </g>
-        ))}
-        <line x1="-16" y1="12" x2="-22" y2="48" className="hs-arm" /><line x1="16" y1="12" x2="22" y2="48" className="hs-arm" />
-        <line x1="-30" y1="48" x2="-12" y2="48" className="hs-arm" /><line x1="12" y1="48" x2="30" y2="48" className="hs-arm" />
-        <ellipse cx="0" cy="0" rx="28" ry="13" className="hs-body" />
-        <path d="M-28 0 Q0 22 28 0" className="hs-body" />
-        <circle cx="0" cy="18" r="8" className="hs-body" /><circle cx="0" cy="18" r="3.5" className="hs-lens" />
-        <circle cx="16" cy="-3" r="2.2" className="hs-led-dot" />
-        <text x="0" y="92" textAnchor="middle" className="hs-plabel">DRONE</text>
-      </g>
-
-      {/* DELIVERY ROBOT */}
-      <g transform={`translate(${PX[1]} ${PROD_Y - 6})`} className="hs-prod">
-        <ellipse cx="0" cy="52" rx="64" ry="7" className="hs-ground" />
-        <rect x="-62" y="-12" width="124" height="42" rx="12" className="hs-body" />
-        <rect x="-50" y="-24" width="100" height="14" rx="6" className="hs-body" />
-        <rect x="-10" y="-38" width="20" height="14" rx="3" className="hs-body" />
-        <ellipse cx="0" cy="-38" rx="10" ry="3.5" className="hs-body" />
-        <line x1="34" y1="-24" x2="38" y2="-50" className="hs-arm" /><circle cx="38" cy="-51" r="2.2" className="hs-led-dot" />
-        <rect x="-34" y="-4" width="40" height="18" rx="4" className="hs-screen" />
-        <circle cx="46" cy="0" r="4.5" className="hs-lens" />
-        <rect x="56" y="10" width="5" height="9" rx="1" className="hs-led" />
-        {[-42, 42].map((x) => (
-          <g key={x}><circle cx={x} cy="34" r="17" className="hs-wheel" /><circle cx={x} cy="34" r="7" className="hs-hub" /></g>
-        ))}
-        <text x="0" y="86" textAnchor="middle" className="hs-plabel">ROBOT</text>
-      </g>
-
-      {/* ELECTRIC CAR */}
-      <g transform={`translate(${PX[2]} ${PROD_Y - 4})`} className="hs-prod">
-        <ellipse cx="2" cy="46" rx="74" ry="7" className="hs-ground" />
-        <path d="M-82 18 C-82 8 -74 6 -60 3 L-36 -9 C-28 -15 -16 -17 0 -17 L24 -17 C40 -17 52 -7 62 1 L78 5 C86 7 88 13 88 18 Z" className="hs-body" />
-        <path d="M-34 -4 L-22 -12 L-2 -13 L-2 0 Z" className="hs-glass" />
-        <path d="M4 -13 L24 -13 C34 -13 42 -6 48 0 L4 0 Z" className="hs-glass" />
-        <line x1="-4" y1="2" x2="-4" y2="16" className="hs-line" />
-        <rect x="80" y="6" width="8" height="3" rx="1.2" className="hs-led" />
-        <circle cx="-72" cy="9" r="2" className="hs-led-dot" />
-        {[-50, 56].map((x) => (
-          <g key={x}><circle cx={x} cy="20" r="16" className="hs-wheel" /><circle cx={x} cy="20" r="7" className="hs-hub" /></g>
-        ))}
-        <text x="2" y="80" textAnchor="middle" className="hs-plabel">ELECTRIC CAR</text>
-      </g>
-
-      {/* MEDICAL DEVICE */}
-      <g transform={`translate(${PX[3]} ${PROD_Y - 8})`} className="hs-prod">
-        <ellipse cx="0" cy="56" rx="40" ry="6" className="hs-ground" />
-        <rect x="-36" y="-52" width="72" height="104" rx="14" className="hs-body" />
-        <rect x="-27" y="-42" width="54" height="48" rx="6" className="hs-screen" />
-        <path d="M-22 -16 H-12 L-8 -31 L-2 -4 L3 -24 L6 -16 H22" className="hs-pulse" />
-        <circle cx="-12" cy="26" r="5.5" className="hs-hub" /><circle cx="12" cy="26" r="5.5" className="hs-hub" />
-        <rect x="-10" y="40" width="20" height="4" rx="2" className="hs-line-fill" />
-        <circle cx="26" cy="-47" r="2" className="hs-led-dot" />
-        <text x="0" y="86" textAnchor="middle" className="hs-plabel">MEDICAL DEVICE</text>
-      </g>
+      {PRODUCTS.map((p, i) => (
+        <g key={p.label} transform={`translate(${PX[i]} ${PROD_Y - 12})`} className="hs-prod">
+          <image href={p.src} x={-S / 2} y={-S / 2} width={S} height={S} className="hs-photo" preserveAspectRatio="xMidYMid slice" />
+          <text x="0" y={S / 2 + 8} textAnchor="middle" className="hs-plabel">{p.label}</text>
+        </g>
+      ))}
     </g>
   )
 }
@@ -197,7 +149,6 @@ export function HeroScene() {
     const sc = scene.current
     const st = stage.current
     if (!sc || !st) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let raf = 0
 
     const apply = (p: number) => {
@@ -213,27 +164,22 @@ export function HeroScene() {
       set('--c4', seg(p, 0.92, 0.96))
       set('--bar', p)
     }
-    const update = () => {
-      raf = 0
+    // Runs every frame while mounted: some phone browsers pause scroll events during momentum scrolling,
+    // so reading the position directly is the most reliable way to keep the story in sync.
+    // The animation is driven by the user's own scrolling, so it also runs when "reduce motion" is on.
+    let last = ''
+    const tick = () => {
       const r = sc.getBoundingClientRect()
-      const total = r.height - window.innerHeight
-      apply(total > 0 ? clamp(-r.top / total) : 1)
+      const key = Math.round(r.top * 2) + ':' + window.innerHeight
+      if (key !== last) {
+        last = key
+        const total = r.height - window.innerHeight
+        apply(total > 0 ? clamp(-r.top / total) : 1)
+      }
+      raf = requestAnimationFrame(tick)
     }
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
-
-    if (reduce) {
-      apply(1)
-      sc.classList.add('hs-static')
-      return
-    }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      if (raf) cancelAnimationFrame(raf)
-    }
+    raf = requestAnimationFrame(tick)
+    return () => { if (raf) cancelAnimationFrame(raf) }
   }, [])
 
   return (

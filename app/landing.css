@@ -318,3 +318,5 @@
 .hs-line-fill { fill: rgba(236,236,228,.45); }
 .hs-plabel { fill: var(--mute); font-family: var(--mono); font-size: 11px; letter-spacing: .16em; }
 @media (max-width: 860px) { .hs-plabel { font-size: 13px; } }
+
+.lp .hs-photo{mix-blend-mode:screen;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 74%);mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 74%)}
