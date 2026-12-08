@@ -320,3 +320,11 @@
 @media (max-width: 860px) { .hs-plabel { font-size: 13px; } }
 
 .lp .hs-photo{mix-blend-mode:screen;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 74%);mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 74%)}
+
+.lp .lp-btn--ghost{background:transparent;color:var(--ink) !important;border:1px solid rgba(244,242,236,.28)}
+.lp .lp-btn--ghost:hover{border-color:var(--acc);box-shadow:none}
+.lp .lp-nav-actions{display:flex;align-items:center;gap:.6rem}
+.lp .lp-call{margin:1.6rem auto 0;text-align:center;color:var(--mute)}
+.lp .lp-call a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--acc)}
+.lp .lp-call-m{display:none}
+@media (max-width:640px){.lp .lp-nav-call{display:none}.lp .lp-call-m{display:inline}}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { CALENDLY } from './links'
 
 /**
  * Scroll-driven story: a finished product -> lid lifts -> boards separate -> the chip is highlighted.
@@ -196,6 +197,7 @@ export function HeroScene() {
           <div className="lp-cta">
             <a href="#waitlist" className="lp-btn">Join the waitlist <i /></a>
             <a href="#problem" className="lp-link">See how it works ↓</a>
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="lp-link lp-call-m">Book a sales call →</a>
           </div>
         </div>
 
