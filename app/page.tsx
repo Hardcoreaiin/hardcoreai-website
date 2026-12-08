@@ -3,6 +3,7 @@ import { Logo } from '@/components/landing/Logo'
 import { HeroScene } from '@/components/landing/HeroScene'
 import { XrayBoard } from '@/components/landing/XrayBoard'
 import { TallyEmbed } from '@/components/landing/TallyEmbed'
+import { CALENDLY } from '@/components/landing/links'
 
 const LINKEDIN = 'https://www.linkedin.com/company/hardcoreai/'
 
@@ -50,7 +51,10 @@ export default function LandingPage() {
             <a href="#loop">How</a>
             <a href="#who">Who it&apos;s for</a>
           </div>
-          <a href="#waitlist" className="lp-btn lp-btn--sm">Join waitlist <i /></a>
+          <div className="lp-nav-actions">
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="lp-btn lp-btn--sm lp-btn--ghost lp-nav-call">Book a sales call</a>
+            <a href="#waitlist" className="lp-btn lp-btn--sm">Join waitlist <i /></a>
+          </div>
         </nav>
       </header>
 
@@ -115,6 +119,10 @@ export default function LandingPage() {
           We&apos;re opening early access to engineers, students and hardware teams. Tell us what you&apos;re building and we&apos;ll let you in as seats open.
         </p>
         <TallyEmbed />
+        <p className="lp-call">
+          Prefer to talk first?{' '}
+          <a href={CALENDLY} target="_blank" rel="noopener noreferrer">Book a call here →</a>
+        </p>
       </section>
 
       <footer className="lp-footer">
