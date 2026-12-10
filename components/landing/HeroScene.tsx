@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { CALENDLY } from './links'
+import { CALENDLY, WAITLIST } from './links'
 
 /**
  * Scroll-driven story: a finished product -> lid lifts -> boards separate -> the chip is highlighted.
@@ -195,7 +195,7 @@ export function HeroScene() {
             HardcoreAI tests your hardware and writes the code that runs it, so teams get from first prototype to proven product faster.
           </p>
           <div className="lp-cta">
-            <a href="#waitlist" className="lp-btn">Join the waitlist <i /></a>
+            <a href={WAITLIST} target="_blank" rel="noopener noreferrer" className="lp-btn">Join the waitlist <i /></a>
             <a href="#problem" className="lp-link">See how it works ↓</a>
             <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="lp-link lp-call-m">Book a sales call →</a>
           </div>
@@ -222,7 +222,7 @@ export function HeroScene() {
             <p className="lp-mono">STEP 4</p>
             <h2>Getting it right takes hundreds of tests.</h2>
             <p>HardcoreAI does the testing and writes the firmware, so you reach a working product sooner.</p>
-            <a href="#waitlist" className="lp-btn lp-btn--sm">Join the waitlist <i /></a>
+            <a href={WAITLIST} target="_blank" rel="noopener noreferrer" className="lp-btn lp-btn--sm">Join the waitlist <i /></a>
           </div>
         </div>
 

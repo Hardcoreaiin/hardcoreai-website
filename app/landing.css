@@ -42,7 +42,8 @@
 .lp .lp-lead--left { margin-top: 1.5rem; }
 
 /* logo */
-.lp-logo { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 700; letter-spacing: 0.04em; font-size: 0.95rem; }
+.lp-logo { display: inline-flex; align-items: flex-end; }
+.lp-logo--dark img { filter: brightness(0); }
 
 /* buttons */
 .lp-btn {
@@ -207,11 +208,7 @@
   .lp-track i { animation: none; }
 }
 
-/* tally embed */
-.lp-tally { max-width: 40rem; margin: 2.5rem auto 0; text-align: left; }
-.lp-tally iframe { border: 0; display: block; min-height: 480px; background: transparent; }
-.lp .lp-tally-fallback { margin-top: 1rem; text-align: center; font-size: 0.8rem; color: var(--mute); }
-.lp .lp-tally-fallback a { color: var(--ink); text-decoration: underline; }
+.lp .lp-join { margin-top: 2.25rem; }
 
 /* ---- scroll scene ---- */
 .lp .lp-scene { padding: 0; height: 460vh; }
