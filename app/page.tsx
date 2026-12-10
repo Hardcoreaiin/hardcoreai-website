@@ -39,6 +39,25 @@ const AUDIENCE = [
   },
 ]
 
+// Chip families and tools listed by the product itself. Shown as plain names: no partnership is implied.
+const CHIPS = ['STMicroelectronics', 'Espressif', 'Nordic', 'NXP', 'Infineon', 'Microchip', 'Arduino', 'Raspberry Pi', 'RISC-V']
+const TOOLS = ['STM32CubeIDE', 'ESP-IDF', 'PlatformIO', 'Keil', 'GCC', 'Git']
+
+const PROMISES = [
+  {
+    title: 'Straight from the datasheet',
+    body: 'Code is written from the chip maker\u2019s official manuals, not from guesses.',
+  },
+  {
+    title: 'Proven on real boards',
+    body: 'We check how the hardware actually behaves on the bench, not only how it should.',
+  },
+  {
+    title: 'You have the final say',
+    body: 'You get readable code. Review it, build it with your own tools and decide what goes on your board.',
+  },
+]
+
 export default function LandingPage() {
   return (
     <main className="lp">
@@ -96,6 +115,26 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* ECOSYSTEM */}
+      <section className="lp-eco" id="ecosystem">
+        <div className="lp-eco-inner">
+          <p className="lp-mono lp-eco-eyebrow">ECOSYSTEM</p>
+          <h2 className="lp-display lp-display--md">Built for the chips you already use.</h2>
+          <p className="lp-eco-lead">
+            HardcoreAI is made to work with the microcontroller families on your bench, and with the tools you already build in.
+          </p>
+          <p className="lp-mono lp-eco-label">CHIPS AND BOARDS</p>
+          <ul className="lp-eco-chips">
+            {CHIPS.map((c) => <li key={c}>{c}</li>)}
+          </ul>
+          <p className="lp-mono lp-eco-label">TOOLS</p>
+          <ul className="lp-eco-tools">
+            {TOOLS.map((t) => <li key={t}>{t}</li>)}
+          </ul>
+          <p className="lp-eco-note">Names and trademarks belong to their owners. Listing them does not imply partnership or endorsement.</p>
+        </div>
+      </section>
+
       {/* WHO */}
       <section className="lp-who" id="who">
         <p className="lp-mono lp-eyebrow">WHO IT&apos;S FOR</p>
@@ -108,6 +147,26 @@ export default function LandingPage() {
               <p>{a.body}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* TRUST */}
+      <section className="lp-trust" id="trust">
+        <div className="lp-eco-inner">
+          <p className="lp-mono lp-eco-eyebrow">WHAT YOU CAN EXPECT</p>
+          <h2 className="lp-display lp-display--md">No black box. No guesswork.</h2>
+          <div className="lp-steps">
+            {PROMISES.map((p) => (
+              <article key={p.title} className="lp-step">
+                <h3>{p.title}</h3>
+                <p>{p.body}</p>
+              </article>
+            ))}
+          </div>
+          <p className="lp-trust-call">
+            Have a question about your hardware?{' '}
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer">Talk to a person →</a>
+          </p>
         </div>
       </section>
 
